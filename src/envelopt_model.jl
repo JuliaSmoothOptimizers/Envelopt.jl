@@ -455,8 +455,7 @@ NLPModels.jtprod_nln!(
 function EnveloptExecutionStats(
   stats::GenericExecutionStats,
   envelopt_model::EnveloptNLPModel,
-) where {T, V}
+)
   set_solver_specific!(stats, :subiter, 0)
-
   return stats
 end
