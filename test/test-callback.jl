@@ -47,7 +47,7 @@ end
   function stopping_cb(m, sub, st)
     call_count[] += 1
     if call_count[] > 1
-      set_status!(st, :user)
+      Envelopt.set_status!(st, :user)
     end
   end
 

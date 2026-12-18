@@ -1,7 +1,7 @@
 import NLPModels
 
 export EnveloptNLPModel, EnveloptLBFGSModel, EnveloptLSR1Model
-export set_penalty!, set_multiplier!, set_status!
+export set_penalty!, set_multiplier!
 
 """
 A structure to represent the problem
