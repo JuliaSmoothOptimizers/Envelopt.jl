@@ -172,7 +172,12 @@ end
   h = NormL1(1.0)
   env_model = EnveloptNLPModel(model, h)
   max_outer = 3
-  stats, status, u, tot_inner = envelopt(env_model; subsolver = MadNLPEnveloptSubSolver(env_model), max_outer = max_outer, verbose = false)
+  stats, status, u, tot_inner = envelopt(
+    env_model;
+    subsolver = MadNLPEnveloptSubSolver(env_model),
+    max_outer = max_outer,
+    verbose = false,
+  )
   @test stats.iter ≤ max_outer
 end
 
@@ -181,7 +186,8 @@ end
   model = ADNLPModel(x -> (x[1] - 1.0)^2 + 100 * (x[2] - x[1]^2)^2, [-1.2; 1.0])
   h = NormL1(1.0)
   env_model = EnveloptNLPModel(model, h)
-  stats, status, u, tot_inner = envelopt(env_model; subsolver = MadNLPEnveloptSubSolver(env_model), verbose = false)
+  stats, status, u, tot_inner =
+    envelopt(env_model; subsolver = MadNLPEnveloptSubSolver(env_model), verbose = false)
   @test isfinite(stats.objective)
 end
 
@@ -190,7 +196,8 @@ end
   model = ADNLPModel(x -> (x[1] - 1.0)^2 + 100 * (x[2] - x[1]^2)^2, [-1.2; 1.0])
   h = NormL1(1.0)
   env_model = EnveloptNLPModel(model, h)
-  stats, status, u, tot_inner = envelopt(env_model; subsolver = MadNLPEnveloptSubSolver(env_model), verbose = false)
+  stats, status, u, tot_inner =
+    envelopt(env_model; subsolver = MadNLPEnveloptSubSolver(env_model), verbose = false)
   @test haskey(stats.solver_specific, :subiter)
   @test stats.solver_specific[:subiter] == tot_inner
   @test stats.solver_specific[:subiter] ≥ stats.iter
@@ -201,7 +208,8 @@ end
   model = ADNLPModel(x -> (x[1] - 1.0)^2 + 100 * (x[2] - x[1]^2)^2, [-1.2; 1.0])
   h = NormL1(1.0)
   env_model = EnveloptNLPModel(model, h)
-  stats, status, u, tot_inner = envelopt(env_model; subsolver = MadNLPEnveloptSubSolver(env_model), verbose = false)
+  stats, status, u, tot_inner =
+    envelopt(env_model; subsolver = MadNLPEnveloptSubSolver(env_model), verbose = false)
   fx = obj(model, stats.solution)
   hu = h(u)
   @test stats.objective ≈ fx + hu

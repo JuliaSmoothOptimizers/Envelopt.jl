@@ -104,6 +104,7 @@ end
   h = NormL1(1.0)
   env_model = EnveloptNLPModel(model, h)
 
-  stats, status, u, tot_inner = envelopt(env_model; subsolver = MadNLPEnveloptSubSolver(env_model), verbose = false)
+  stats, status, u, tot_inner =
+    envelopt(env_model; subsolver = MadNLPEnveloptSubSolver(env_model), verbose = false)
   @test env_model.u ≈ u
 end

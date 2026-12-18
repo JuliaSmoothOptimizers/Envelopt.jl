@@ -452,10 +452,7 @@ NLPModels.jtprod_nln!(
   jtv::AbstractVector,
 ) = jtprod_nln!(model.model, x, v, jtv)
 
-function EnveloptExecutionStats(
-  stats::GenericExecutionStats,
-  envelopt_model::EnveloptNLPModel,
-)
+function EnveloptExecutionStats(stats::GenericExecutionStats, envelopt_model::EnveloptNLPModel)
   set_solver_specific!(stats, :subiter, 0)
   return stats
 end

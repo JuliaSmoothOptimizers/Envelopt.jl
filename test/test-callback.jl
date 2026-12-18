@@ -7,7 +7,12 @@
   call_count = Ref(0)
   cb = (m, sub, st) -> (call_count[] += 1; nothing)
 
-  stats, status, u, tot_inner = envelopt(env_model; subsolver = MadNLPEnveloptSubSolver(env_model), callback = cb, verbose = false)
+  stats, status, u, tot_inner = envelopt(
+    env_model;
+    subsolver = MadNLPEnveloptSubSolver(env_model),
+    callback = cb,
+    verbose = false,
+  )
 
   @test call_count[] == stats.iter + 1
 end
@@ -21,7 +26,12 @@ end
   received_types = []
   cb = (m, sub, st) -> push!(received_types, (typeof(m), typeof(st)))
 
-  envelopt(env_model; subsolver = MadNLPEnveloptSubSolver(env_model), callback = cb, verbose = false)
+  envelopt(
+    env_model;
+    subsolver = MadNLPEnveloptSubSolver(env_model),
+    callback = cb,
+    verbose = false,
+  )
 
   @test all(t -> t[1] <: EnveloptNLPModel, received_types)
   @test all(t -> t[2] <: GenericExecutionStats, received_types)
@@ -41,7 +51,12 @@ end
     end
   end
 
-  stats, status, u, tot_inner = envelopt(env_model; subsolver = MadNLPEnveloptSubSolver(env_model), callback = stopping_cb, verbose = false)
+  stats, status, u, tot_inner = envelopt(
+    env_model;
+    subsolver = MadNLPEnveloptSubSolver(env_model),
+    callback = stopping_cb,
+    verbose = false,
+  )
 
   @test status == :user
   @test stats.iter == 1
@@ -56,7 +71,12 @@ end
   μ_trace = Float64[]
   cb = (m, sub, st) -> push!(μ_trace, m.μ)
 
-  envelopt(env_model; subsolver = MadNLPEnveloptSubSolver(env_model), callback = cb, verbose = false)
+  envelopt(
+    env_model;
+    subsolver = MadNLPEnveloptSubSolver(env_model),
+    callback = cb,
+    verbose = false,
+  )
 
   @test length(μ_trace) > 0
   @test all(μ_trace .> 0)
