@@ -69,7 +69,8 @@ function envelopt(
   NLPModels.reset!(env_model.model)
   NLPModels.reset!(env_model.F)
 
-  stats = EnveloptExecutionStats(GenericExecutionStats(env_model), env_model)
+  stats = GenericExecutionStats(env_model)
+  set_solver_specific!(stats, :subiter, 0)
   start_time = time()
 
   x = get_x0(env_model)
@@ -119,6 +120,7 @@ function envelopt(
     get_status(max_outer, outer_iter, stationary, subsolver_failed, get_substat(substats)),
   )
 
+  # FIXME: pass the Envelopt solver object to the callback
   callback(env_model, subsolver, stats)
   done = stats.status != :unknown
 
